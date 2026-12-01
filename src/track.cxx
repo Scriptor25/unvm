@@ -1,3 +1,4 @@
+#include <unvm/config.hxx>
 #include <unvm/unvm.hxx>
 
 #include <toolkit/result.hxx>

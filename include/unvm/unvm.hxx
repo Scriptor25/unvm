@@ -1,24 +1,34 @@
 #pragma once
 
-#include <unvm/config.hxx>
-#include <unvm/http.hxx>
-#include <unvm/version.hxx>
+#include <unvm/entry.hxx>
 
 #include <args/args.hxx>
+
 #include <toolkit/result.hxx>
 
 #include <filesystem>
 #include <string_view>
 
+namespace http
+{
+    class client;
+}
+
 namespace unvm
 {
+    struct Config;
+
     void PrintManual();
 
     [[nodiscard]] toolkit::result<VersionTable> LoadVersionTable(
         const http::client &client,
         bool online);
 
-    void FilterVersionTable(const Config &config, VersionTable &table, bool supported = false, bool installed = false);
+    void FilterVersionTable(
+        const Config &config,
+        VersionTable &table,
+        bool supported = false,
+        bool installed = false);
 
     const VersionEntry *FindEffectiveVersion(
         const VersionTable &table,

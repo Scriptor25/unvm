@@ -95,7 +95,7 @@ static const args::manifest &get_manifest()
 
 [[nodiscard]] static toolkit::result<> execute(
     unvm::Config &config,
-    http::client &client,
+    const http::client &client,
     const int argc,
     char **argv)
 {
@@ -284,7 +284,7 @@ int main(const int argc, char **argv)
         return 1;
     }
 
-    http::client client(*transport);
+    const http::client client(*transport);
 
     if (auto res = unvm::ReadConfigFile(config); !res)
     {

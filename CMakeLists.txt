@@ -54,7 +54,7 @@ endfunction()
 add_xxd(cacert "${CMAKE_SOURCE_DIR}/data/cacert.pem" "${CMAKE_CURRENT_BINARY_DIR}/data/cacert.h")
 add_xxd(keyring "${CMAKE_SOURCE_DIR}/data/keyring.pgp" "${CMAKE_CURRENT_BINARY_DIR}/data/keyring.h")
 
-configure_file("${CMAKE_CURRENT_SOURCE_DIR}/definitions/version.h.in" "${CMAKE_CURRENT_BINARY_DIR}/version.h" @ONLY)
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/definitions/version.hxx.in" "${CMAKE_CURRENT_BINARY_DIR}/version.hxx" @ONLY)
 
 file(GLOB_RECURSE SRC "src/*.cxx")
 add_executable(unvm ${SRC})

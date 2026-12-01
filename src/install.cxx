@@ -1,8 +1,13 @@
+#include <unvm/config.hxx>
 #include <unvm/data.hxx>
 #include <unvm/lock.hxx>
 #include <unvm/pgp.hxx>
+#include <unvm/platform.hxx>
 #include <unvm/unvm.hxx>
 #include <unvm/util.hxx>
+
+#include <http/client.hxx>
+#include <http/http.hxx>
 
 #include <toolkit/defer.hxx>
 
@@ -138,8 +143,8 @@
         }
         else
         {
-            if (auto fingerprint = unvm::pgp::ToHexString(signature.IssuerFingerprint); !config.Fingerprints.contains(
-                fingerprint))
+            if (auto fingerprint = unvm::pgp::ToHexString(signature.IssuerFingerprint);
+                !config.Fingerprints.contains(fingerprint))
             {
                 std::cout << "untrusted fingerprint '" << fingerprint << "'." << std::endl;
 
@@ -236,7 +241,7 @@ toolkit::result<> unvm::Install(
         return {};
     }
 
-    auto [format, extension, pattern] = platform;
+    auto [format, extension, pattern] = native_platform;
 
     auto filename = std::format(format, entry.Version);
     auto with_extension = std::format("{}.{}", filename, extension);
@@ -333,7 +338,10 @@ toolkit::result<> unvm::Install(
     return {};
 }
 
-toolkit::result<> unvm::Install(Config &config, const http::client &client, const std::string_view version)
+toolkit::result<> unvm::Install(
+    Config &config,
+    const http::client &client,
+    const std::string_view version)
 {
     VersionTable table;
     if (auto res = LoadVersionTable(client, true) >> table; !res)
