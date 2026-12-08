@@ -1,3 +1,4 @@
+#include <unvm/config.hxx>
 #include <unvm/lock.hxx>
 #include <unvm/unvm.hxx>
 #include <unvm/util.hxx>
@@ -39,7 +40,10 @@ toolkit::result<> unvm::Remove(
     return {};
 }
 
-toolkit::result<> unvm::Remove(Config &config, const http::client &client, const std::string_view version)
+toolkit::result<> unvm::Remove(
+    Config &config,
+    const http::client &client,
+    const std::string_view version)
 {
     VersionTable table;
     if (auto res = LoadVersionTable(client, false) >> table; !res)

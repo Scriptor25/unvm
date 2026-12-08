@@ -1,6 +1,7 @@
 #include <unvm/http.hxx>
 #include <unvm/json.hxx>
 #include <unvm/lock.hxx>
+#include <unvm/platform.hxx>
 #include <unvm/unvm.hxx>
 #include <unvm/util.hxx>
 
@@ -108,9 +109,13 @@ toolkit::result<unvm::VersionTable> unvm::LoadVersionTable(const http::client &c
     return table;
 }
 
-void unvm::FilterVersionTable(const Config &config, VersionTable &table, const bool supported, const bool installed)
+void unvm::FilterVersionTable(
+    const Config &config,
+    VersionTable &table,
+    const bool supported,
+    const bool installed)
 {
-    const std::string pattern(platform.Pattern);
+    const std::string pattern(native_platform.Pattern);
 
     for (auto it = table.begin(); it != table.end();)
     {

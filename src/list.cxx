@@ -1,3 +1,4 @@
+#include <unvm/config.hxx>
 #include <unvm/table.hxx>
 #include <unvm/unvm.hxx>
 

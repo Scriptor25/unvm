@@ -1,3 +1,4 @@
+#include <unvm/config.hxx>
 #include <unvm/lock.hxx>
 #include <unvm/semver.hxx>
 #include <unvm/unvm.hxx>

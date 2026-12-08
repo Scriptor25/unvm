@@ -1,6 +1,6 @@
 #include <unvm/unvm.hxx>
 
-#include <version.h>
+#include <version.hxx>
 
 #include <iostream>
 
